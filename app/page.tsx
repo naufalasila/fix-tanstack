@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+
+import { useQuery } from "@tanstack/react-query";
 
 // Tipe data user dari JSONPlaceholder API
 interface User {
@@ -24,36 +25,14 @@ interface User {
 }
 
 export default function Home() {
-  const [users, setUsers] = useState<User[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
-
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        setIsLoading(true);
-        setIsError(false);
-
-        const response = await fetch(
-          "https://jsonplaceholder.typicode.com/users"
-        );
-
-        if (!response.ok) {
-          throw new Error("Gagal mengambil data");
-        }
-
-        const data: User[] = await response.json();
-        setUsers(data);
-      } catch (error) {
-        console.error("Error fetching users:", error);
-        setIsError(true);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchUsers();
-  }, []);
+  const { data: users = [], isLoading, isError } = useQuery<User[]>({
+    queryKey: ['users'], // Tekankan bahwa ini WAJIB berupa array
+    queryFn: async () => {
+      const res = await fetch("https://jsonplaceholder.typicode.com/users");
+      if (!res.ok) throw new Error("Gagal");
+      return res.json();
+    }
+  });
 
   return (
     <main className="flex-1 px-4 py-10 sm:px-6 lg:px-8">

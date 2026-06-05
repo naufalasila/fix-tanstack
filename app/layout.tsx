@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Providers from "./providers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -18,11 +19,6 @@ export const metadata: Metadata = {
     "Starter template untuk hands-on workshop TanStack Query dengan Next.js",
 };
 
-// TODO: Bungkus aplikasi dengan QueryClientProvider di layout
-// Langkah-langkah:
-// 1. Buat file baru `app/providers.tsx` dengan "use client"
-// 2. Di dalam file tersebut, buat QueryClient dan bungkus children dengan QueryClientProvider
-// 3. Import dan gunakan Providers component di layout ini untuk membungkus {children}
 
 export default function RootLayout({
   children,
@@ -30,11 +26,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable} min-h-full flex flex-col antialiased dark`}>
+        <Providers>
+          {children}
+        </Providers>
+      </body>
     </html>
   );
 }
